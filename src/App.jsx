@@ -5,6 +5,8 @@ import Rack from "./components/Rack";
 import ProductView from "./components/ProductView";
 import CartDrawer from "./components/CartDrawer";
 import RiderBackdrop from "./components/RiderBackdrop";
+import Archive from "./components/Archive";
+import About from "./components/About";
 import { products } from "./data/products";
 
 export default function App() {
@@ -94,7 +96,13 @@ export default function App() {
 
         <main className="relative z-10 flex flex-1 flex-col">
           {view === "rack" ? (
-            <Rack active={activeIndex} onActive={setActiveIndex} onOpen={openProduct} />
+            <>
+              <div id="magaza" className="scroll-mt-24">
+                <Rack active={activeIndex} onActive={setActiveIndex} onOpen={openProduct} />
+              </div>
+              <Archive onOpen={openProduct} />
+              <About />
+            </>
           ) : (
             <ProductView
               key={detailProduct.id}
