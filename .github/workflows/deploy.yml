@@ -1,0 +1,59 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch product assets if missing
+        run: |
+          base="https://yagiz-outdoor-2rfrrb.freebuff.site"
+          mkdir -p public/products public/audio
+          for f in outdoor-black-2.png outdoor-red-2.png outdoor-navy-2.png outdoor-graphite-2.png pants-navy-2.png pants-graphite-2.png pants-black-2.png; do
+            if [ ! -f "public/products/$f" ]; then curl -fsSL -o "public/products/$f" "$base/products/$f"; fi
+          done
+          if [ ! -f public/audio/echoes-of-us.mp3 ]; then curl -fsSL -o public/audio/echoes-of-us.mp3 "$base/audio/echoes-of-us.mp3"; fi
+      - name: Commit assets to repository
+        run: |
+          if [ -n "$(git status --porcelain public)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public
+            git commit -m "chore: add product assets [skip ci]"
+            git push
+          fi
+      - name: Install dependencies
+        run: npm install
+      - name: Build
+        run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
