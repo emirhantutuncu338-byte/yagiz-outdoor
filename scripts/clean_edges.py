@@ -3,9 +3,9 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
-STAMP = ".assets-clean-v2"
+STAMP = ".assets-clean-v3"
 
 if os.path.exists(STAMP):
     sys.exit(0)
@@ -18,6 +18,9 @@ for path in sorted(glob.glob("public/products/*.png")):
 
     # drop the faint resize ringing just outside the silhouette
     alpha[alpha < 14] = 0
+
+    # shave the light rim light so no white fringe remains
+    alpha = np.asarray(Image.fromarray(alpha).filter(ImageFilter.MinFilter(5)))
 
     a = alpha.astype(np.float32) / 255.0
     mask = (a > 0.02) & (a < 0.995)
