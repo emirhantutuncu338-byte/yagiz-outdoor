@@ -25,11 +25,10 @@ jobs:
       - name: Fetch product assets if missing
         run: |
           base="https://yagiz-outdoor-2rfrrb.freebuff.site"
-          mkdir -p public/products public/audio
+          mkdir -p public/products
           for f in outdoor-black-2.png outdoor-red-2.png outdoor-navy-2.png outdoor-graphite-2.png pants-navy-2.png pants-graphite-2.png pants-black-2.png; do
             if [ ! -f "public/products/$f" ]; then curl -fsSL -o "public/products/$f" "$base/products/$f"; fi
           done
-          if [ ! -f public/audio/echoes-of-us.mp3 ]; then curl -fsSL -o public/audio/echoes-of-us.mp3 "$base/audio/echoes-of-us.mp3"; fi
       - name: Clean transparent edges
         run: |
           python3 -m pip install --quiet pillow numpy

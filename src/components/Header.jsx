@@ -1,5 +1,4 @@
 import Logo from "./Logo";
-import MusicToggle from "./MusicToggle";
 
 export default function Header({ cartCount, onCart, onLogo }) {
   const linkClass =
@@ -35,7 +34,6 @@ export default function Header({ cartCount, onCart, onLogo }) {
         </button>
 
         <div className="col-start-3 flex items-center justify-end gap-4 md:gap-6">
-          <MusicToggle />
           <button type="button" className={`hidden md:block ${linkClass}`}>
             Ara
           </button>
