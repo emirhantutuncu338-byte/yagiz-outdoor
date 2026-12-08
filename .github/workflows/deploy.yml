@@ -36,10 +36,10 @@ jobs:
           python3 scripts/clean_edges.py
       - name: Commit assets if changed
         run: |
-          if [ -n "$(git status --porcelain public .assets-clean-v2)" ]; then
+          if [ -n "$(git status --porcelain public .assets-clean-v3)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public .assets-clean-v2
+            git add public .assets-clean-v3
             git commit -m "chore: clean product image edges [skip ci]"
             git push
           fi
