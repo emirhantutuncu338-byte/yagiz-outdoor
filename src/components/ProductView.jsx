@@ -2,12 +2,14 @@ import { ArrowLeft } from "lucide-react";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Accordion from "./Accordion";
+import SizeGuide from "./SizeGuide";
 import { money, products, SIZES } from "../data/products";
 
 export default function ProductView({ product, onBack, onAdd }) {
   const [size, setSize] = useState("M");
   const [colorIndex, setColorIndex] = useState(0);
   const [sections, setSections] = useState({ details: true, shipping: false });
+  const [guideOpen, setGuideOpen] = useState(false);
 
   const color = product.colorways[colorIndex];
   const number = String(products.findIndex((p) => p.id === product.id) + 1).padStart(2, "0");
@@ -42,7 +44,6 @@ export default function ProductView({ product, onBack, onAdd }) {
               />
             </motion.div>
           </div>
-
 
           <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4 font-mono text-[9px] uppercase tracking-[0.16em] text-ink/60">
             <span>
@@ -92,9 +93,13 @@ export default function ProductView({ product, onBack, onAdd }) {
             <div className="mt-8">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em]">Beden seç</span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40">
+                <button
+                  type="button"
+                  onClick={() => setGuideOpen(true)}
+                  className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink/40 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink"
+                >
                   Beden rehberi
-                </span>
+                </button>
               </div>
               <div className="mt-3 grid grid-cols-4 gap-2">
                 {SIZES.map((option) => {
@@ -176,6 +181,8 @@ export default function ProductView({ product, onBack, onAdd }) {
           </div>
         </motion.div>
       </div>
+
+      <SizeGuide open={guideOpen} onClose={() => setGuideOpen(false)} active={size} />
     </motion.section>
   );
 }
