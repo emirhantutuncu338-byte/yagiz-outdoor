@@ -43,6 +43,12 @@ jobs:
             git commit -m "chore: clean product image edges [skip ci]"
             git push
           fi
+      - name: Assemble rider backdrop
+        run: |
+          mkdir -p public/media
+          cat rider-src/part1.b64 rider-src/part2.b64 rider-src/part3.b64 rider-src/part4.b64 \
+            | tr -d '\n' | base64 -d > public/media/rider-loop.webm
+          echo "backdrop $(sha256sum public/media/rider-loop.webm | cut -c1-8)"
       - name: Install dependencies
         run: npm install
       - name: Build
