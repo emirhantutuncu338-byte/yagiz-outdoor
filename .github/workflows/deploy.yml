@@ -30,13 +30,17 @@ jobs:
             if [ ! -f "public/products/$f" ]; then curl -fsSL -o "public/products/$f" "$base/products/$f"; fi
           done
           if [ ! -f public/audio/echoes-of-us.mp3 ]; then curl -fsSL -o public/audio/echoes-of-us.mp3 "$base/audio/echoes-of-us.mp3"; fi
-      - name: Commit assets to repository
+      - name: Clean transparent edges
         run: |
-          if [ -n "$(git status --porcelain public)" ]; then
+          python3 -m pip install --quiet pillow numpy
+          python3 scripts/clean_edges.py
+      - name: Commit assets if changed
+        run: |
+          if [ -n "$(git status --porcelain public .assets-clean-v2)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public
-            git commit -m "chore: add product assets [skip ci]"
+            git add public .assets-clean-v2
+            git commit -m "chore: clean product image edges [skip ci]"
             git push
           fi
       - name: Install dependencies
