@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import Rack from "./components/Rack";
 import ProductView from "./components/ProductView";
 import CartDrawer from "./components/CartDrawer";
+import RiderBackdrop from "./components/RiderBackdrop";
 import { products } from "./data/products";
 
 export default function App() {
@@ -87,9 +88,11 @@ export default function App() {
   return (
     <LayoutGroup>
       <div className="flex min-h-screen flex-col bg-cream text-ink">
+        <RiderBackdrop />
+
         <Header cartCount={cartCount} onCart={() => setCartOpen(true)} onLogo={backToRack} />
 
-        <main className="flex flex-1 flex-col">
+        <main className="relative z-10 flex flex-1 flex-col">
           {view === "rack" ? (
             <Rack active={activeIndex} onActive={setActiveIndex} onOpen={openProduct} />
           ) : (
@@ -102,7 +105,7 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mt-auto border-t border-ink/15">
+        <footer className="relative z-10 mt-auto border-t border-ink/15">
           <div className="hidden items-center justify-between px-8 py-4 font-mono text-[9px] uppercase tracking-[0.18em] text-ink/45 md:flex">
             <span>© 2026 Yağız Outdoor</span>
             <span>Türkiye'nin her yerine kargo · 10.00–21.30</span>
